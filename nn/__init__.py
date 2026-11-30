@@ -1,5 +1,7 @@
 from .activations import ReLU, Sigmoid
 from .base import Layer, RandomState, glorot_init, kaiming_init, np
+from .convolution import Convolution
+from .flatten import Flatten
 from .linear import Linear
 
 
