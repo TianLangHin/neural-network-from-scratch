@@ -6,6 +6,7 @@ from .dropout import Dropout
 from .flatten import Flatten
 from .linear import Linear
 from .pooling import MaxPooling
+from .residual import ResidualBlock
 
 
 # Generic class for neural networks composed of subclasses of `Layer`.
