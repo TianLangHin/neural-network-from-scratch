@@ -6,7 +6,7 @@ import argparse
 import numpy as np
 import os
 
-from architectures import mnist_nn
+from architectures import fashion_mnist_nn, mnist_nn
 from loss import BinaryCrossEntropy, CrossEntropyWithSoftmax, Loss
 from nn import NeuralNetwork
 from optimiser import AdamW, CosineAnnealing, GradientDescent, Optimiser
@@ -189,7 +189,13 @@ def main(config: CNNTrainingConfig):
         case 'mnist':
             nn = mnist_nn(config.network_seed)
             data = tuple(
-                np.load(os.path.join('data', f'{config.dataset}-{part}.npy'))
+                np.load(os.path.join('data', f'mnist-{part}.npy'))
+                for part in ('train-x', 'test-x', 'train-y', 'test-y'))
+            loss_fn = CrossEntropyWithSoftmax()
+        case 'fashion_mnist':
+            nn = fashion_mnist_nn(config.network_seed)
+            data = tuple(
+                np.load(os.path.join('data', f'fashion_mnist-{part}.npy'))
                 for part in ('train-x', 'test-x', 'train-y', 'test-y'))
             loss_fn = CrossEntropyWithSoftmax()
         case _:
