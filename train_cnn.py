@@ -222,7 +222,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--epochs', type=int, default=10, help='Number of epochs to train for')
     parser.add_argument('--batch_size', type=int, default=32, help='Number of data points in each batch')
-    parser.add_argument('--data_size', type=float, default=1000, help='The number of data points to use for training')
+    parser.add_argument('--data_size', type=int, default=1000, help='The number of data points to use for training')
     parser.add_argument('--dataset', type=str, default='mnist', help='Which dataset to train on')
     parser.add_argument('--shuffle_seed', type=int, default=31415926, help='Seed for RNG in data shuffling during training')
     parser.add_argument('--split_seed', type=int, default=3141592, help='Seed for splitting the dataset')
