@@ -1,6 +1,6 @@
 import numpy as np
 
-from nn import BatchNormalisation, Convolution, Flatten, Linear, MaxPooling, NeuralNetwork, ReLU
+from nn import BatchNormalisation, Convolution, Dropout, Flatten, Linear, MaxPooling, NeuralNetwork, ReLU
 
 
 def fashion_mnist_nn(seed: int) -> NeuralNetwork:
@@ -19,7 +19,9 @@ def fashion_mnist_nn(seed: int) -> NeuralNetwork:
         BatchNormalisation(64),
         ReLU(),
         Flatten(),
+        Dropout(0.3, seed=seed),
         Linear(3136, 128, random_state=rng),
         ReLU(),
+        Dropout(0.3, seed=seed + 1),
         Linear(128, 10, random_state=rng)
     ])
