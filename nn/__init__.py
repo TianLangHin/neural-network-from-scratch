@@ -4,6 +4,7 @@ from .batchnorm import BatchNormalisation
 from .convolution import Convolution
 from .flatten import Flatten
 from .linear import Linear
+from .pooling import MaxPooling
 
 
 # Generic class for neural networks composed of subclasses of `Layer`.
